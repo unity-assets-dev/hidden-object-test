@@ -1,0 +1,19 @@
+public class ExitGameState : ScreenState<ExitGameScreen>, IScreenState {
+    private static IButtonCommand _routeToExitCommand;
+
+    public ExitGameState(IPresenter[] presenters, ExitGameScreen view) : base(presenters, view) {}
+
+    public static IButtonCommand RequestConfirmation(IButtonCommand exitCommand) {
+        _routeToExitCommand = exitCommand;
+        return ButtonCommand.Create(OnHandleUserChoice);
+    }
+
+    private static void OnHandleUserChoice() {
+        ExitConfirmationScreen.Handle((result) => {
+            if (result) {
+                // TODO: Saving process;
+                _routeToExitCommand.Execute();
+            }
+        });
+    }
+}
