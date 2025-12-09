@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Text.RegularExpressions;
 using Newtonsoft.Json;
 using UnityEngine;
 using UnityEngine.UI;
@@ -85,6 +84,10 @@ public static class CommonExtensions {
         return 0;
     }
 
+    public static Vector2 AsScreen(this Transform transform) {
+        return Camera.main.ScreenToWorldPoint(transform.position);
+    }
+    
     public static T FindOf<T>(this IEnumerable<T> source, Func<T, bool> predicate, T defaults = default) where T: class {
         var result = source.FirstOrDefault(predicate);
 

@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c92f9c31e04849798fa17cc600a38ca2, type: 3}
+  m_Name: ObjectMap
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectMap
+  _background: {fileID: 21300000, guid: 081b67d91d27344619a82dc035704904, type: 3}
+  _layout: {fileID: -1645625883, guid: 7c1130f6ced83407b9068bf6617d9352, type: 3}
+  _prefab: {fileID: 9183051973999290626, guid: 3a0c24db2cc1b497393d9f3589405c84, type: 3}
+  _type: 0
+  _roundTimer: 120
+  _items:
+  - available: 1
+    id: obj_candles
+    sprite: {fileID: -1645625883, guid: 7c1130f6ced83407b9068bf6617d9352, type: 3}
+    position: {x: -5.980324, y: 3.58}
+    spriteIcon: {fileID: 555116044, guid: d165458b73ede423aa6f7bdb56bfddde, type: 3}
+  - available: 1
+    id: obj_sweets
+    sprite: {fileID: -1583729317, guid: 7c1130f6ced83407b9068bf6617d9352, type: 3}
+    position: {x: 10.16987, y: -4.2292395}
+    spriteIcon: {fileID: -1779752795, guid: d165458b73ede423aa6f7bdb56bfddde, type: 3}
+  - available: 1
+    id: obj_rollers
+    sprite: {fileID: 1084077625, guid: 7c1130f6ced83407b9068bf6617d9352, type: 3}
+    position: {x: 9.15, y: -1.7503986}
+    spriteIcon: {fileID: -293610561, guid: d165458b73ede423aa6f7bdb56bfddde, type: 3}
+  - available: 1
+    id: obj_rope
+    sprite: {fileID: 818596104, guid: 7c1130f6ced83407b9068bf6617d9352, type: 3}
+    position: {x: -4.5207605, y: -5.7500005}
+    spriteIcon: {fileID: -1046844892, guid: d165458b73ede423aa6f7bdb56bfddde, type: 3}
+  - available: 1
+    id: obj_notebook
+    sprite: {fileID: 1657475978, guid: 7c1130f6ced83407b9068bf6617d9352, type: 3}
+    position: {x: -6.959999, y: -3.529871}
+    spriteIcon: {fileID: -113316704, guid: d165458b73ede423aa6f7bdb56bfddde, type: 3}
+  - available: 1
+    id: obj_camera
+    sprite: {fileID: 1777225958, guid: 7c1130f6ced83407b9068bf6617d9352, type: 3}
+    position: {x: 10.769239, y: 3.789608}
+    spriteIcon: {fileID: 344319289, guid: d165458b73ede423aa6f7bdb56bfddde, type: 3}

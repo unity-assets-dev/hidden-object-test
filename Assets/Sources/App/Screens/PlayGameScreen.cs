@@ -1,15 +1,18 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
 public class PlayGameScreen : MenuScreen {
     [SerializeField] private TMP_Text _timerField;
+    [SerializeField] private HiddenObjectView _viewPrefab;
+
+    private readonly HashSet<HiddenObjectView> _items = new();
+    
     private Coroutine _timerTask;
 
-    public void HandleResult() {
-        
-    }
     
     public void ListenForTimer(int seconds, Action<int> onTimer) {
         onTimer?.Invoke(seconds);
@@ -39,9 +42,34 @@ public class PlayGameScreen : MenuScreen {
         }
     }
 
-    public void Dispose() {
-        _timerTask.StopCoroutine();
+    public void PresentItems(ItemDisplay[] items, ItemDisplayType type) {
+        items.EachNonAlloc(AppendItem);
+        
+        return;
+        void AppendItem(ItemDisplay item) {
+            var instance = Instantiate(_viewPrefab, _viewPrefab.transform.parent);
+            instance.Assign(item, type);
+            instance.gameObject.SetActive(true);
+            _items.Add(instance);
+        }
     }
 
+    public bool TryGetItem(string itemName, out HiddenObjectView view) {
+        view = _items.FirstOrDefault(x => x.name == itemName);
+        
+        return view != null;
+    }
     
+    public void Dispose() {
+        _timerTask.StopCoroutine();
+
+        _items.Each(DestroyItem);
+
+        return;
+
+        void DestroyItem(HiddenObjectView view) {
+            _items.Remove(view);
+            Destroy(view.gameObject);
+        }
+    }
 }
