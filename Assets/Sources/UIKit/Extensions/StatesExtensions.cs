@@ -1,5 +1,8 @@
 ﻿using System;
+using System.Collections;
 using PrimeTween;
+using UnityEngine;
+using Object = UnityEngine.Object;
 
 public static class StatesExtensions
 {
@@ -54,9 +57,19 @@ public static class StatesExtensions
     }
 }
 
-public static class Delay
-{
+public static class Delay {
     
+    private static MonoBehaviour _mono;
+    
+    private static MonoBehaviour Mono => _mono ?? (_mono = Object.FindObjectOfType<AppEntry>());
+
+    public static Coroutine PlayCoroutine(this IEnumerator task) => Mono.StartCoroutine(task);
+
+    public static void StopCoroutine(this Coroutine task) {
+        if(task != null)
+            Mono.StopCoroutine(task);
+    }
+
     public static Sequence Execute(float time, IButtonCommand command) => Execute(time, command.Execute);
     public static Sequence Execute(float time, Action onComplete) {
         return DOTween
