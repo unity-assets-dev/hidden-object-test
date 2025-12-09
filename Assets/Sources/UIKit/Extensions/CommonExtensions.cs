@@ -84,10 +84,8 @@ public static class CommonExtensions {
         return 0;
     }
 
-    public static Vector2 AsScreen(this Transform transform) {
-        return Camera.main.ScreenToWorldPoint(transform.position);
-    }
-    
+    public static Vector2 WorldToScreen(this Transform transform) => Camera.main.WorldToScreenPoint(transform.position);
+
     public static T FindOf<T>(this IEnumerable<T> source, Func<T, bool> predicate, T defaults = default) where T: class {
         var result = source.FirstOrDefault(predicate);
 

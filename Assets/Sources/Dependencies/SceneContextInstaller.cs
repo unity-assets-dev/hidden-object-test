@@ -7,6 +7,7 @@ public class SceneContextInstaller : EntryUIKitInstaller {
         
         Container.BindAsSingleFromInstance(maps);
         
+        Container.BindAsSingleFromInstanceMono<Effects>();
         Container.BindAsSingleFromInstanceMono<ObjectMapping>();
         
         OnType<IApplicationService>()

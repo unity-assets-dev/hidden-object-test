@@ -10,6 +10,7 @@ public class PlayGameState : ScreenState<PlayGameScreen>, IScreenState {
 [PresenterOf(typeof(PlayGameState))]
 public class PlayGamePresenter : IPresenter {
     private readonly ObjectMap[] _maps;
+    private readonly Effects _effects;
     private readonly ObjectMapping _factory;
     private readonly PlayGameScreen _screen;
     private readonly IButtonCommand _exitGameCommand;
@@ -19,8 +20,9 @@ public class PlayGamePresenter : IPresenter {
     
     private ObjectMap _map;
 
-    public PlayGamePresenter(IAppStates states, ObjectMap[] maps, ObjectMapping factory, PlayGameScreen screen) {
+    public PlayGamePresenter(IAppStates states, ObjectMap[] maps, Effects effects, ObjectMapping factory, PlayGameScreen screen) {
         _maps = maps;
+        _effects = effects;
         _factory = factory;
         _screen = screen;
 
@@ -41,10 +43,19 @@ public class PlayGamePresenter : IPresenter {
     }
 
     private void OnItemSelected(HiddenObjectItem item) {
-        if (_map.TryGetSelection(item.name) && _screen.TryGetItem(item.name, out var view)) {
-            item.PopIt(view.transform.AsScreen(), () => {
-                view.Complete();
-            });
+        if (_map.TryGetSelection(item.name, out var config) && _screen.TryGetItem(item.name, out var view)) {
+            item.Done();
+            
+            _effects
+                .Execute<PopItEffect>(item.transform.WorldToScreen(), PopItConfig.Create(config, view.transform), () => OnCompleteItem(config, view));
+        }
+
+        void OnCompleteItem(ItemDisplay itemConfig, HiddenObjectView itemView) {
+            // TODO: Add score for example or send stats;
+            _map.Mark(itemConfig);
+            itemView.Complete();
+            
+            if(_map.RoundCompleted) _gameCompletedCommand.Execute();
         }
     }
 

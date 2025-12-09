@@ -1024,7 +1024,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchorMin.x
@@ -1032,15 +1032,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 560.13794
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 83.95341
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1072,11 +1072,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 312.06897
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -49.976704
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1148,7 +1148,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ConfirmChoiceButton
   _button: {fileID: 484561410}
   _captionField: {fileID: 484561408}
-  _captionId: Confirm
+  _captionId: Restart
+  _keyCode: 0
 --- !u!1 &492547231
 GameObject:
   m_ObjectHideFlags: 0
@@ -1505,7 +1506,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CancelChoiceButton
   _button: {fileID: 576661278}
   _captionField: {fileID: 576661276}
-  _captionId: Cancel
+  _captionId: Quit
+  _keyCode: 0
 --- !u!1001 &653392464
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1660,7 +1662,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ConfirmChoiceButton
   _button: {fileID: 653392468}
   _captionField: {fileID: 653392466}
-  _captionId: Confirm
+  _captionId: Restart
+  _keyCode: 0
 --- !u!1 &654001566
 GameObject:
   m_ObjectHideFlags: 0
@@ -1825,6 +1828,7 @@ RectTransform:
   m_Children:
   - {fileID: 1131135843}
   - {fileID: 1126762747}
+  - {fileID: 1928882985}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1986,7 +1990,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Do you realy want to leave the game?
+  m_text: Tadam! Congratulation!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2195,7 +2199,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0.6084906, b: 0.6084906, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -2424,7 +2428,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &924078517
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2641,6 +2645,7 @@ MonoBehaviour:
   _button: {fileID: 934174375}
   _captionField: {fileID: 934174373}
   _captionId: Confirm
+  _keyCode: 13
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -2775,7 +2780,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchorMin.x
@@ -2783,7 +2788,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2791,7 +2796,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: 68
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2823,11 +2828,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 80
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -50
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2900,6 +2905,7 @@ MonoBehaviour:
   _button: {fileID: 990405707}
   _captionField: {fileID: 990405705}
   _captionId: Quit
+  _keyCode: 27
 --- !u!1 &1053979579
 GameObject:
   m_ObjectHideFlags: 0
@@ -3222,7 +3228,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1198433206
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3592,6 +3598,7 @@ MonoBehaviour:
   _button: {fileID: 1252836915}
   _captionField: {fileID: 1252836917}
   _captionId: Quit Game
+  _keyCode: 0
 --- !u!114 &1252836917 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1819215853555431011, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
@@ -3750,6 +3757,7 @@ MonoBehaviour:
   _button: {fileID: 1316071889}
   _captionField: {fileID: 1316071887}
   _captionId: Quit
+  _keyCode: 0
 --- !u!1 &1345488977
 GameObject:
   m_ObjectHideFlags: 0
@@ -3909,6 +3917,7 @@ MonoBehaviour:
   _button: {fileID: 1440695310}
   _captionField: {fileID: 286592912}
   _captionId: Play Game
+  _keyCode: 0
 --- !u!1 &1452208110
 GameObject:
   m_ObjectHideFlags: 0
@@ -4351,7 +4360,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 75}
-  m_SizeDelta: {x: 0, y: 150}
+  m_SizeDelta: {x: -1592.138, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1766447122
 MonoBehaviour:
@@ -4695,6 +4704,56 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _animator: {fileID: 1917759523}
   _layout: {fileID: 1215775874}
+--- !u!1 &1928882984
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1928882985}
+  - component: {fileID: 1928882986}
+  m_Layer: 5
+  m_Name: Effects
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1928882985
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928882984}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 685633448}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1928882986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928882984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ee4956868dae429092bb749279fc747, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Effects
+  _prefabs:
+  - {fileID: 488890211005322987, guid: e96c35e5ca0fa4b8ba4c07a125ea6f2c, type: 3}
 --- !u!1 &1954917707
 GameObject:
   m_ObjectHideFlags: 0
@@ -4816,7 +4875,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Do you realy want to leave the game?
+  m_text: You're failed!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4947,7 +5006,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.758751, g: 1, b: 0.6367924, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5002,7 +5061,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchorMin.x
@@ -5010,15 +5069,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 560.13794
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 83.95341
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5050,11 +5109,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 312.06897
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -141.93011
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2815851656808881246, guid: 0228a27bd3cde4c409a5a744c286777e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -5126,7 +5185,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CancelChoiceButton
   _button: {fileID: 2117587459}
   _captionField: {fileID: 2117587457}
-  _captionId: Cancel
+  _captionId: Quit
+  _keyCode: 0
 --- !u!1001 &2146798430
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5282,6 +5342,7 @@ MonoBehaviour:
   _button: {fileID: 2146798434}
   _captionField: {fileID: 2146798432}
   _captionId: Cancel
+  _keyCode: 27
 --- !u!1001 &496745616186878839
 PrefabInstance:
   m_ObjectHideFlags: 0

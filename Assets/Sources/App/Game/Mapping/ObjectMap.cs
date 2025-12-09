@@ -10,7 +10,7 @@ using UnityEditor;
 public enum ItemDisplayType { Icon, Text }
 
 [Serializable]
-public struct ItemDisplay {
+public class ItemDisplay {
     public bool available;
     public string id;
     public Sprite sprite;
@@ -34,8 +34,18 @@ public class ObjectMap : ScriptableObject {
     public ItemDisplay[] Selected => _selected;
     public ItemDisplayType DisplayType => _type;
 
-    public bool TryGetSelection(string id) => Selected.Any(x => x.id == id);
-        
+    public bool RoundCompleted => _selected.Length == 0;
+    
+    public void Mark(ItemDisplay config) {
+        _selected = _selected.Where(s => s.id != config.id).ToArray();
+    }
+    
+    public bool TryGetSelection(string id, out ItemDisplay item) {
+        item = Selected.FirstOrDefault(x => x.id == id);
+
+        return item != null;
+    }
+
     private void AssignSources(Sprite background, Sprite layout, HiddenObjectItem prefab, ItemDisplay[] items) {
         _background = background;
         _layout = layout;
@@ -74,5 +84,6 @@ public class ObjectMap : ScriptableObject {
         return instance;
     }
 #endif
+
     
 }
