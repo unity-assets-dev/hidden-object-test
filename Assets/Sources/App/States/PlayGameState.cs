@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Linq;
 using UnityEngine;
 
@@ -55,7 +56,12 @@ public class PlayGamePresenter : IPresenter {
             _map.Mark(itemConfig);
             itemView.Complete();
             
-            if(_map.RoundCompleted) _gameCompletedCommand.Execute();
+            if(_map.RoundCompleted) FinishGame().PlayCoroutine();
+        }
+
+        IEnumerator FinishGame() {
+            yield return new WaitForSeconds(1f);
+            _gameCompletedCommand.Execute();
         }
     }
 
@@ -67,6 +73,7 @@ public class PlayGamePresenter : IPresenter {
 
     public void Exit() {
         // TODO: Clean up the scene
+        _factory.Dispose();
         _screen.Dispose();
     }
 

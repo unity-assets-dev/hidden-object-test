@@ -6,7 +6,13 @@ using UnityEngine.UI;
 public class PopItEffect : CanvasEffect {
     [SerializeField] private Image _icon;
 
-    public void PopIt(Sprite icon, Vector2 position, Action onComplete) {
+    private void SetSizeAs(Sprite sprite) {
+        var rect = (RectTransform)_icon.transform;
+        rect.sizeDelta = sprite.rect.size;
+    }
+
+    private void PopIt(Sprite icon, Vector2 position, Action onComplete) {
+        SetSizeAs(icon);
         _icon.sprite = icon;
         
         try {
@@ -28,7 +34,7 @@ public class PopItEffect : CanvasEffect {
 
     public override void Execute(object param) {
         if (param is PopItConfig item) {
-            PopIt(item.config.spriteIcon, item.position, () => {
+            PopIt(item.config.sprite, item.position, () => {
                 Complete?.Invoke();
             });
         }

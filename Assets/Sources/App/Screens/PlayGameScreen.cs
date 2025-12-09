@@ -15,6 +15,8 @@ public class PlayGameScreen : MenuScreen {
 
     
     public void ListenForTimer(int seconds, Action<int> onTimer) {
+        if (seconds <= 0) return;
+        
         onTimer?.Invoke(seconds);
         
         _timerTask = StartCounting().PlayCoroutine();

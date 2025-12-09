@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 public class HiddenObjectView : MonoBehaviour {
+    
     [SerializeField] private Image _iconField;
     [SerializeField] private TMP_Text _nameField;
     [SerializeField] private Image _completionMark;
