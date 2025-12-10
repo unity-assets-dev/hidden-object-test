@@ -10,13 +10,13 @@ public class HiddenObjectView : MonoBehaviour {
     [SerializeField] private Image _completionMark;
     
     public void Assign(ItemDisplay item, ItemDisplayType type) {
-        name = item.id;
+        name = item.name;
         
         _iconField.gameObject.SetActive(type == ItemDisplayType.Icon);
         _nameField.gameObject.SetActive(type == ItemDisplayType.Text);
 
         _iconField.sprite = item.spriteIcon;
-        _nameField.text = item.id;
+        _nameField.text = item.name;
         
         _completionMark.enabled = false;
     }

@@ -17,7 +17,7 @@ public class HiddenObjectItem : MonoBehaviour {
         transform.position = sprite.textureRect.center * .02f - offset * .01f;
 
         _config = new ItemDisplay() {
-            id = sprite.name,
+            name = sprite.name,
             available = true,
             position = transform.position,
             sprite = sprite,
@@ -31,7 +31,7 @@ public class HiddenObjectItem : MonoBehaviour {
 
     public void Restore(ItemDisplay item) {
         _config = item;
-        name = item.id;
+        name = item.name;
         
         _renderer.sprite = item.sprite;
         transform.position = item.position;

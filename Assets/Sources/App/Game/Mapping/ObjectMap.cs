@@ -15,7 +15,7 @@ public enum ItemDetectionType { Order, Any}
 [Serializable]
 public class ItemDisplay {
     public bool available;
-    public string id;
+    public string name;
     public Sprite sprite;
     public Vector2 position;
     public Sprite spriteIcon;
@@ -29,9 +29,10 @@ public class ObjectMap : ScriptableObject {
     
     [SerializeField] private HiddenObjectItem _prefab;
     [SerializeField] private ItemDisplayType _type;
-    [SerializeField] private ItemDetectionType _detection;
+    [SerializeField] private ItemDetectionType _detectionOrder;
     [SerializeField] private int _roundTimer = 120;
     
+    [Label("--- Hidden Objects Items ---")]
     [SerializeField] private ItemDisplay[] _items;
     
     private ItemDisplay[] _selected;
@@ -45,14 +46,14 @@ public class ObjectMap : ScriptableObject {
     public Sprite Icons => _icons;
     public HiddenObjectItem ItemPrefab => _prefab;
 
-    public void Mark(ItemDisplay config) => _selected = _selected.Where(s => s.id != config.id).ToArray();
+    public void Mark(ItemDisplay config) => _selected = _selected.Where(s => s.name != config.name).ToArray();
 
     public bool TryGetSelection(string id, out ItemDisplay item) {
         item = null;
 
-        if (_detection == ItemDetectionType.Any)
-            item = Selected.FirstOrDefault(x => x.id == id);
-        else if (Selected[0].id == id) 
+        if (_detectionOrder == ItemDetectionType.Any)
+            item = Selected.FirstOrDefault(x => x.name == id);
+        else if (Selected[0].name == id) 
             item = Selected[0];
 
         return item != null;
@@ -87,6 +88,11 @@ public class ObjectMap : ScriptableObject {
 #if UNITY_EDITOR
     private bool AssignedToEdit() => _background != null && _layout != null && _icons != null && _prefab != null;
     
+    
+    [Button("Fill Background, Layout, Icons and Prefab to Edit"), HideIf(nameof(AssignedToEdit))] 
+    private void Empty() {}
+    
+    
     [Button, ShowIf(nameof(AssignedToEdit))]
     private void Edit() {
         var mapping = FindObjectOfType<ObjectMapping>();
@@ -101,7 +107,7 @@ public class ObjectMap : ScriptableObject {
         
         instance.AssignSources(background, layout, icons, prefab, items);
         
-        AssetDatabase.CreateAsset(instance, "Assets/Resources/Layouts/ObjectMap.asset");
+        AssetDatabase.CreateAsset(instance, $"Assets/Resources/Layouts/{background.name}.asset");
         AssetDatabase.SaveAssets();
         return instance;
     }

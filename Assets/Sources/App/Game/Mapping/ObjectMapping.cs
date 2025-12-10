@@ -49,6 +49,8 @@ public class ObjectMapping : MonoBehaviour {
         _renderer = map.Layout;
         _icons = map.Icons;
         _prefab = map.ItemPrefab;
+        
+        CleanScene();
     }
     
     private Sprite[] LoadSprites(Sprite path) {
