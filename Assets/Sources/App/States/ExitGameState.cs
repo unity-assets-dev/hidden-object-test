@@ -1,4 +1,6 @@
 
+using UnityEngine;
+
 public class ExitGameState : ScreenState<ExitGameScreen>, IScreenState {
     private static IButtonCommand _routeToExitCommand;
 
