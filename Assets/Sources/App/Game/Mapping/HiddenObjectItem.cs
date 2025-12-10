@@ -7,20 +7,22 @@ public class HiddenObjectItem : MonoBehaviour {
     [SerializeField] private SpriteRenderer _renderer;
     
     private Action<HiddenObjectItem> _onClick;
+    private ItemDisplay _config;
+    public ItemDisplay Config() => _config;
 
-    public ItemDisplay CreateConfig() =>
-        new() {
-            id = name,
-            available = true,
-            position = transform.position,
-            sprite = _renderer.sprite,
-        };
-
-    public void Apply(Sprite sprite, Vector2 offset) {
+    public void Apply(Sprite sprite, Sprite icon, Vector2 offset) {
         name = $"{sprite.name}";
         
         _renderer.sprite = sprite;
         transform.position = sprite.textureRect.center * .02f - offset * .01f;
+
+        _config = new ItemDisplay() {
+            id = sprite.name,
+            available = true,
+            position = transform.position,
+            sprite = sprite,
+            spriteIcon = icon
+        };
     }
 
     public void Done() {
@@ -28,6 +30,7 @@ public class HiddenObjectItem : MonoBehaviour {
     }
 
     public void Restore(ItemDisplay item) {
+        _config = item;
         name = item.id;
         
         _renderer.sprite = item.sprite;

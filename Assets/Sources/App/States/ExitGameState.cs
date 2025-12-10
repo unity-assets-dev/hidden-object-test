@@ -1,3 +1,4 @@
+
 public class ExitGameState : ScreenState<ExitGameScreen>, IScreenState {
     private static IButtonCommand _routeToExitCommand;
 
@@ -16,4 +17,19 @@ public class ExitGameState : ScreenState<ExitGameScreen>, IScreenState {
             }
         });
     }
+}
+
+[PresenterOf(typeof(ExitGameState))]
+public class ExitGamePresenter : IPresenter {
+
+    public void Enter() {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    public void Exit() {}
+
 }

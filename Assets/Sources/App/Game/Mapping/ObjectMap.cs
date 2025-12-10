@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using NaughtyAttributes;
 using UnityEngine;
 
 #if UNITY_EDITOR
@@ -8,6 +9,8 @@ using UnityEditor;
 #endif
 
 public enum ItemDisplayType { Icon, Text }
+
+public enum ItemDetectionType { Order, Any}
 
 [Serializable]
 public class ItemDisplay {
@@ -22,9 +25,11 @@ public class ObjectMap : ScriptableObject {
     
     [SerializeField] private Sprite _background;
     [SerializeField] private Sprite _layout;
+    [SerializeField] private Sprite _icons;
     
     [SerializeField] private HiddenObjectItem _prefab;
     [SerializeField] private ItemDisplayType _type;
+    [SerializeField] private ItemDetectionType _detection;
     [SerializeField] private int _roundTimer = 120;
     
     [SerializeField] private ItemDisplay[] _items;
@@ -35,20 +40,28 @@ public class ObjectMap : ScriptableObject {
     public ItemDisplayType DisplayType => _type;
 
     public bool RoundCompleted => _selected.Length == 0;
-    
-    public void Mark(ItemDisplay config) {
-        _selected = _selected.Where(s => s.id != config.id).ToArray();
-    }
-    
+    public Sprite Background => _background;
+    public Sprite Layout => _layout;
+    public Sprite Icons => _icons;
+    public HiddenObjectItem ItemPrefab => _prefab;
+
+    public void Mark(ItemDisplay config) => _selected = _selected.Where(s => s.id != config.id).ToArray();
+
     public bool TryGetSelection(string id, out ItemDisplay item) {
-        item = Selected.FirstOrDefault(x => x.id == id);
+        item = null;
+
+        if (_detection == ItemDetectionType.Any)
+            item = Selected.FirstOrDefault(x => x.id == id);
+        else if (Selected[0].id == id) 
+            item = Selected[0];
 
         return item != null;
     }
 
-    private void AssignSources(Sprite background, Sprite layout, HiddenObjectItem prefab, ItemDisplay[] items) {
+    private void AssignSources(Sprite background, Sprite layout, Sprite icons, HiddenObjectItem prefab, ItemDisplay[] items) {
         _background = background;
         _layout = layout;
+        _icons = icons;
         _prefab = prefab;
         _items = items;
     }
@@ -69,15 +82,24 @@ public class ObjectMap : ScriptableObject {
         return result.ToArray();
     }
 
-    public void Select(int count) {
-        _selected = _items.Shuffle().Take(count).ToArray();
+    public void Select(int count) => _selected = _items.Where(x => x.available).Shuffle().Take(count).ToArray();
+
+#if UNITY_EDITOR
+    private bool AssignedToEdit() => _background != null && _layout != null && _icons != null && _prefab != null;
+    
+    [Button, ShowIf(nameof(AssignedToEdit))]
+    private void Edit() {
+        var mapping = FindObjectOfType<ObjectMapping>();
+
+        mapping.EditorLoad(this);
+
+        Selection.activeGameObject = mapping.gameObject;
     }
     
-#if UNITY_EDITOR
-    public static ObjectMap Create(Sprite background, Sprite layout, HiddenObjectItem prefab, ItemDisplay[] items) {
+    public static ObjectMap Create(Sprite background, Sprite layout, Sprite icons, HiddenObjectItem prefab, ItemDisplay[] items) {
         var instance = CreateInstance<ObjectMap>();
         
-        instance.AssignSources(background, layout, prefab, items);
+        instance.AssignSources(background, layout, icons, prefab, items);
         
         AssetDatabase.CreateAsset(instance, "Assets/Resources/Layouts/ObjectMap.asset");
         AssetDatabase.SaveAssets();

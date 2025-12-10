@@ -110,7 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: CandlesIcon
+      name: IconCandles
       rect:
         serializedVersion: 2
         x: 720
@@ -132,7 +132,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: CameraIcon
+      name: IconCamera
       rect:
         serializedVersion: 2
         x: 780
@@ -154,7 +154,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RollersIcon
+      name: IconRollers
       rect:
         serializedVersion: 2
         x: 876
@@ -176,7 +176,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: SweetsIcon
+      name: IconSweets
       rect:
         serializedVersion: 2
         x: 1192
@@ -198,7 +198,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: NotebookIcon
+      name: IconNotebook
       rect:
         serializedVersion: 2
         x: 1273
@@ -206,7 +206,7 @@ TextureImporter:
         width: 95
         height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -220,7 +220,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: RopeIcon
+      name: IconRope
       rect:
         serializedVersion: 2
         x: 1369
@@ -228,7 +228,7 @@ TextureImporter:
         width: 119
         height: 96
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -257,12 +257,12 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      CameraIcon: 344319289
-      CandlesIcon: 555116044
-      NotebookIcon: -113316704
-      RollersIcon: -293610561
-      RopeIcon: -1046844892
-      SweetsIcon: -1779752795
+      IconCamera: 344319289
+      IconCandles: 555116044
+      IconNotebook: -113316704
+      IconRollers: -293610561
+      IconRope: -1046844892
+      IconSweets: -1779752795
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

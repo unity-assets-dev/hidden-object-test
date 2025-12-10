@@ -110,7 +110,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: obj_candles
+      name: Candles
       rect:
         serializedVersion: 2
         x: 624
@@ -132,7 +132,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: obj_camera
+      name: Camera
       rect:
         serializedVersion: 2
         x: 1457
@@ -154,7 +154,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: obj_notebook
+      name: Notebook
       rect:
         serializedVersion: 2
         x: 544
@@ -176,7 +176,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: obj_rollers
+      name: Rollers
       rect:
         serializedVersion: 2
         x: 1360
@@ -198,7 +198,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: obj_sweets
+      name: Sweets
       rect:
         serializedVersion: 2
         x: 1388
@@ -220,7 +220,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: obj_rope
+      name: Rope
       rect:
         serializedVersion: 2
         x: 623
@@ -257,14 +257,14 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
+      Camera: 1777225958
+      Candles: -1645625883
+      Notebook: 1657475978
+      Rollers: 1084077625
+      Rope: 818596104
+      Sweets: -1583729317
       Test Level_find objects_6: 1558269065
       Test Level_find objects_7: 992919488
-      obj_camera: 1777225958
-      obj_candles: -1645625883
-      obj_notebook: 1657475978
-      obj_rollers: 1084077625
-      obj_rope: 818596104
-      obj_sweets: -1583729317
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
